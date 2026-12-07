@@ -601,6 +601,12 @@
     :underline `(:style wave :color ,diag-error)
     :background (doom-blend red bg 0.12))
 
+   ;; lsp-ui's sideline (and compilation, etc.) draw message text in these
+   ;; faces; info maps to `success'.  Text needs more contrast than waves.
+   (error   :foreground (doom-darken diag-error 0.15))
+   (warning :foreground (doom-darken diag-warning 0.25))
+   (success :foreground (doom-darken diag-info 0.15))
+
 
    ;; ---- LaTeX / AUCTeX sectioning (chip-style) ----------------------------
    (TeX-fold-unfolded-face
