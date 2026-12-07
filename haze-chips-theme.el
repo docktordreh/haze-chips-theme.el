@@ -120,6 +120,11 @@
    (success         green)
    (error           red)
    (warning         yellow)
+   ;; Diagnostic waves are 1px: darken past the dark-* accents to reach
+   ;; ~3:1 on bg.  Warnings use orange so they survive yellow string chips.
+   (diag-error      (doom-darken red 0.3))
+   (diag-warning    (doom-darken orange 0.3))
+   (diag-info       (doom-darken green 0.45))
    (vc-added        light-green)
    (vc-modified     blue)
    (vc-deleted      light-red))
@@ -561,8 +566,40 @@
     :background (doom-darken bg 0.2))
 
    (lsp-flycheck-info-unnecessary-category
-    :background comments
+    :background (doom-blend comments bg 0.2)
     :foreground fg)
+
+   ;; ---- Diagnostics ------------------------------------------------------
+   ;; Each level gets a faint chip.  Green shifts less against the blue bg
+   ;; than red, so info needs a stronger blend.  Specs are spelled out
+   ;; rather than inherited, since flycheck may not be loaded.
+   (flycheck-error
+    :underline `(:style wave :color ,diag-error)
+    :background (doom-blend red bg 0.12))
+   (flycheck-warning
+    :underline `(:style wave :color ,diag-warning)
+    :background (doom-blend orange bg 0.10))
+   (flycheck-info
+    :underline `(:style wave :color ,diag-info)
+    :background (doom-blend green bg 0.2))
+   (flymake-error
+    :underline `(:style wave :color ,diag-error)
+    :background (doom-blend red bg 0.12))
+   (flymake-warning
+    :underline `(:style wave :color ,diag-warning)
+    :background (doom-blend orange bg 0.10))
+   (flymake-note
+    :underline `(:style wave :color ,diag-info)
+    :background (doom-blend green bg 0.2))
+   (flyspell-incorrect
+    :underline `(:style wave :color ,diag-error)
+    :background (doom-blend red bg 0.12))
+   (flyspell-duplicate
+    :underline `(:style wave :color ,diag-warning)
+    :background (doom-blend orange bg 0.10))
+   (spell-fu-incorrect-face
+    :underline `(:style wave :color ,diag-error)
+    :background (doom-blend red bg 0.12))
 
 
    ;; ---- LaTeX / AUCTeX sectioning (chip-style) ----------------------------
